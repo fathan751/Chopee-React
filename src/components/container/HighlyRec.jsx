@@ -1,10 +1,25 @@
+import React from "react"
 import CardStar from "../card/CardStar"
-import { HighlyData } from "../../api/HighlyData"
+import { useState,useEffect } from "react"
 
 export default function HighlyRec() {
 
-    const HighlyRecData = HighlyData()
-    console.log(HighlyRecData);
+    
+    const [data, setData] = useState([])
+
+    const fetchData = async () => {
+        try {
+            const res = await axios.get("/data/HighlyData.json")
+            console.log(res);
+            setData(res.data)
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    useEffect(() => {
+      fetchData()
+    },[])
 
     return(
         <div>
@@ -22,7 +37,7 @@ export default function HighlyRec() {
             </div>
 
             <div className=" h-[290px] lg:h-auto bg-white overflow-x-scroll flex w-[100%] mb-[5px]">
-                {HighlyRecData.map((data) => (
+                {data.map((data) => (
                     <CardStar key={data.id} image={data.image} title={data.title} context={data.context} review={data.review} star={data.star} rating={data.rating}/>
                    
                 ))}

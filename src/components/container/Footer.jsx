@@ -83,22 +83,25 @@ export default function Footer() {
             <a href="#" className="block pl-[40px] leading-[23px] mb-[15px] ">
               <img
                 src="https://static.chope.co/static/mainwebsite5.0/images/ios-footer.svg?date=20250617"
-                alt=""
+                alt="appstore"
                 className="h-[47px]"
+                aria-label="Download on the App Store"
               />
             </a>
             <a href="#" className="block pl-[40px] leading-[23px] mb-[15px] ">
               <img
                 src="https://static.chope.co/static/mainwebsite5.0/images/android-footer.svg?date=20250617"
-                alt=""
+                alt="googleplay"
                 className="h-[47px] max-w-[140px]"
+                aria-label="Get it on Google Play"
               />
             </a>
             <a href="#" className="block pl-[40px] leading-[23px] mb-[15px]">
               <img
                 src="https://static.chope.co/static/mainwebsite5.0/images/huawei-footer-dark.svg?date=20250617"
-                alt=""
+                alt="appgalery"
                 className="h-[47px] max-w-[140px]"
+                aria-label="Download on Huawei AppGallery"
               />
             </a>
           </li>
@@ -110,31 +113,31 @@ export default function Footer() {
           <div className="lg:hidden">
             <div>
               <span className="text-white text-[14px]">Follow Us</span>
-              <a href="">
+              <a href="https://www.facebook.com" aria-label="Facebook">
                 <img
                   src="https://static.chope.co/static/mainwebsite5.0/img/Facebook-White.png?date=20250617"
-                  alt=""
+                  alt="facebook"
                   className="inline max-w-[15px] max-h-[15px] ml-[16px]"
                 />
               </a>
-              <a href="">
+              <a href="https://instagram.com" aria-label="Instagram">
                 <img
                   src="https://static.chope.co/static/mainwebsite5.0/img/Instagram-White.png?date=20250617"
-                  alt=""
+                  alt="instagram"
                   className="inline max-w-[15px] max-h-[15px] ml-[16px]"
                 />
               </a>
-              <a href="">
+              <a href="https://linkedin.com" aria-label="linkedin">
                 <img
                   src="https://static.chope.co/static/mainwebsite5.0/img/LinkedIn-White.png?date=20250617"
-                  alt=""
+                  alt="linkedin"
                   className="inline max-w-[15px] max-h-[15px] ml-[16px]"
                 />
               </a>
-              <a href="">
+              <a href="https://tiktok.com" aria-label="tiktok">
                 <img
                   src="https://static.chope.co/static/mainwebsite5.0/img/Tiktok.svg?date=20250617"
-                  alt=""
+                  alt="tiktok"
                   className="inline max-w-[15px] max-h-[15px] ml-[16px]"
                 />
               </a>
@@ -144,7 +147,7 @@ export default function Footer() {
               &copy; 2025{" "}
               <img
                 src="https://static.chope.co/static/mainwebsite5.0/img/Chope_Short_Logo_White.png?date=20250617"
-                alt=""
+                alt="chopee"
                 className="max-h-[75px] inline"
               />{" "}
               All Rights Reserved

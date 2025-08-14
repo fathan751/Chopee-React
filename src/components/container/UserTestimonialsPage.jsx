@@ -1,11 +1,13 @@
 import axios from "axios"
 import { useEffect, useState } from "react"
-import { HighlyData } from "../../api/HighlyData"
+import { useContext } from "react"
+import { CommentContext } from "../../context/ratingProvider"
+import { Link } from "react-router-dom"
+
+const UserTestimonialsPage = () => {
 
 
-const UserDetailPage = () => {
-
-    const HighlyRecData = HighlyData()
+  const {comment,getComment} = useContext(CommentContext)
 
     const [users,setUsers] = useState([])
     const [page,setPage] = useState(1)
@@ -20,14 +22,14 @@ const UserDetailPage = () => {
         });
         console.log(res);
         setUsers(res.data.data)
-        setTotalPages(res.data.totalPages)
+        setTotalPages(res.data.total_pages)
         } catch (error) {
             console.log(error.response.data.error);
         }
     }
 
     useEffect(() => {
-        fetchUsers()
+        fetchUsers(),getComment()
     },[page])
 
 
@@ -49,8 +51,8 @@ const UserDetailPage = () => {
                   </button>
                   <button
                     className="mt-5 px-4 py- bg-gray-300 text-black rounded disabled:opacity-50"
-                    onClick={() => setPage((prev) => prev + 1)} // ini kamu salah arah
-                    disabled={page===2}
+                    onClick={() => setPage((prev) => prev + 1)} 
+                    disabled={page===totalPages}
                   >
                     {'>'}
                   </button>
@@ -59,18 +61,18 @@ const UserDetailPage = () => {
 
         <div className="flex justify-around">
         {users.slice(0,3).map((user) => (
-            <div className=" mt-5 text-[14px] lg:text-[26px]">
-                <img src={user?.avatar} className="lg:w-[200px] justify-self-center rounded-3xl"/>
+            <Link to={`/user-detail-testimonials/${user.id}`} key={user?.id} className=" mt-5 text-[14px] lg:text-[26px]">
+                <img src={user?.avatar} alt="userTestimonials" className="lg:w-[200px] justify-self-center rounded-3xl"/>
                 <h1 className="justify-self-center mt-2">{user.first_name} {user.last_name}</h1>
                 
-            </div>
+            </Link>
         ))}
         
     </div>
     
-        <div className="flex justify-around mt-2">
-            {HighlyRecData.slice(0,3).map((data) => (
-                    <p className="text-[14px] lg:text-[26px] bg-white rounded-2xl p-2">{data.context}</p>
+        <div className="flex justify-around gap-5 mt-2">
+            {comment.slice(0,3).map((data) => (
+                    <p key={data.id} className="text-[14px] lg:text-[18px] bg-white rounded-2xl p-2">{data.body}</p>
                 ))}
         </div>
   </div>
@@ -79,4 +81,4 @@ const UserDetailPage = () => {
     )
 }
 
-export default UserDetailPage
+export default UserTestimonialsPage

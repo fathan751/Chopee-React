@@ -1,4 +1,5 @@
 import { useState } from "react";
+import React from "react";
 import '../App.css'
 import { Link } from "react-router-dom";
 import axios from "axios";
@@ -10,6 +11,7 @@ const LoginPage = () => {
     const [showToast,setShowToast] = useState(false)
     const [toastMessage,setToastMessage] = useState('')
     const [toastType,setToastType] = useState('success')
+    const [isSubmitting, setIsSubmitting] = useState(false)
 
     const navigate = useNavigate()
 
@@ -32,6 +34,7 @@ const LoginPage = () => {
     }
 
     const handleSubmit = async (e) => {
+        setIsSubmitting(true)
         e.preventDefault()
         const payload ={
             email:username,
@@ -72,13 +75,13 @@ const LoginPage = () => {
         <div className="bg-[#E6F3FF] w-screen h-screen flex ">
 
             <div className="w-[35%] lg:hidden">
-                <img className="h-screen object-cover " src="img/Register.jpg"/>
+                <img className="h-screen object-cover" src="img/Register.webp" alt="register"/>
             </div>
             <div className="bg-[#efefef] w-[35%] lg:block relative hidden">
-                <img src="/img/BlobsVector.png" className="lg:w-fit  absolute lg:top-35 left-5 z-0"/>
-                <img src="/img/BlobsVector-1.png" className="lg:w-fit absolute lg:top-20 lg:left-40 z-10"/>
-                <img src="/img/BlobsVector-2.png" className="lg:w-fit absolute left-2 bottom-20 lg:top-100 z-20"/>
-                <img src="/img/MainImage.png" className="lg:w-fit absolute z-30 lg:top-40 bottom-100 lg:left-30"/>
+                <img src="/img/BlobsVector.webp" alt="blobs" className="lg:w-fit  absolute lg:top-35 left-5 z-0"/>
+                <img src="/img/BlobsVector-1.webp" alt="blobs-1" className="lg:w-fit absolute lg:top-20 lg:left-40 z-10"/>
+                <img src="/img/BlobsVector-2.webp" alt="blobs-2" className="lg:w-fit absolute left-2 bottom-20 lg:top-100 z-20"/>
+                <img src="/img/MainImage.webp" rel="preload" as="image" alt="mainImg" className="lg:w-fit absolute z-30 lg:top-40 bottom-100 lg:left-30"/>
             </div>
 
 
@@ -92,37 +95,40 @@ const LoginPage = () => {
                         <h1 className="text-center font-[poppins] font-bold mt-50 text-4xl mb-15">Login Your Account</h1>
 
                         <form onSubmit={handleSubmit} className="flex flex-col lg:items-center">
-                        <p className=" text-[20px] font-[poppins] text-[#B0BAC3] self-start">Email</p>
-                        <input onChange={changeUsername} autoComplete="email" type="email" className="bg-[#DDE2E7] rounded-2xl lg:w-[600px] h-[50px] pl-10 mb-10" placeholder="Enter Your Full Name here"></input>
+                            <p className=" text-[20px] font-[poppins] text-black self-start">Email</p>
+                            <input onChange={changeUsername} autoComplete="email" type="email" className="bg-[#DDE2E7] rounded-2xl lg:w-[600px] h-[50px] pl-10 mb-10" placeholder="Enter Your Full Name here"></input>
 
-                        <p className="  text-[20px] font-[poppins] text-[#B0BAC3] self-start">Password</p>
-                        <input onChange={changePassword} autoComplete="current-password" type="password" className="bg-[#DDE2E7] rounded-2xl lg:w-[600px] h-[50px] pl-10" placeholder="Enter Your Password here"></input>
+                            <p className="  text-[20px] font-[poppins] text-black self-start">Password</p>
+                            <input onChange={changePassword} autoComplete="current-password" type="password" className="bg-[#DDE2E7] rounded-2xl lg:w-[600px] h-[50px] pl-10" placeholder="Enter Your Password here"></input>
 
-                        <div className="flex gap-20 lg:gap-80 text-[13px] mt-5">
-                            <div>
-                                <input type="checkbox"/>
-                                <span className="ml-1">Remember me</span>
+                            <div className="flex gap-20 lg:gap-80 text-[13px] mt-5">
+                                <div>
+                                    <label>
+                                      <input type="checkbox" />
+                                      Remember me
+                                    </label>
+
+                                </div>
+
+                                <Link to=''>
+                                <span>Forgot Password ?</span>
+                                </Link>
                             </div>
-                        
-                            <Link to='/register'>
-                            <span>Forgot Password ?</span>
-                            </Link>
-                        </div>
 
-                        <button disabled={showToast} type="submit" className="bg-[#F9ED32] w-[300px] h-[50px] rounded-xl mt-10">Login</button>
+                            <button disabled={isSubmitting} type="submit" className="bg-[#F9ED32] hover:cursor-pointer w-[300px] h-[50px] rounded-xl mt-10">{isSubmitting?"Loggin in...":"Login"}</button>
 
                         </form>
 
                         
 
                         <div className="mt-10 flex gap-1">
-                            <p>Don't have account?</p> <Link to='/register'><span className="font-bold">Register</span></Link>
+                            <p>Don't have account?</p> <Link to='/register' rel="preload"><span className="font-bold">Register</span></Link>
                         </div>
 
-                        <h1 className="mt-5 mb-5 text-[26px] font-[poppins] text-[#B0BAC3]">- Or -</h1>
+                        <h1 className="mt-5 mb-5 text-[26px] font-[poppins] text-black">- Or -</h1>
 
                         <div className="border-1 rounded-xl border-[#7C838A] flex items-center px-2">
-                        <img src="/img/Google.png"/>
+                        <img src="/img/Google.png" alt="google"/>
                         <p>Sign up with google</p>
                         </div>
                     </div>

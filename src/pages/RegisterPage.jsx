@@ -1,7 +1,8 @@
 import axios from "axios"
 import { useState } from "react"
-import { Link } from "react-router-dom"
 import { useNavigate } from "react-router-dom"
+import React from "react";
+
 
 
 const RegisterPage = () => {
@@ -78,7 +79,7 @@ const RegisterPage = () => {
         <div className="bg-[#E6F3FF] w-screen h-screen flex ">
 
             <div className="w-[35%]">
-                <img className="h-screen object-cover " src="img/Register.jpg"/>
+                <img className="h-screen object-cover w-fit"  width={400} height={300} src="img/Register.webp" alt="register"/>
             </div>
 
             <div className="bg-white w-[65%]  z-40">
@@ -89,35 +90,25 @@ const RegisterPage = () => {
                         <h1 className="text-center font-[poppins] font-bold mt-30 text-4xl mb-15">Register Your Account</h1>
 
                         <form onSubmit={handleSubmit} className="flex flex-col lg:items-center">
-                        <p className=" text-[20px] font-[poppins] text-[#B0BAC3] self-start">Email</p>
+                        <p className=" text-[20px] font-[poppins] text-black self-start">Email</p>
                         <input onChange={handleUsername} autoComplete="email" type="email" className="bg-[#DDE2E7] rounded-2xl lg:w-[600px] h-[50px] pl-10 mb-10" placeholder="Enter Your Full Name here"></input>
 
-                        <p className="  text-[20px] font-[poppins] text-[#B0BAC3] self-start">Password</p>
+                        <p className="  text-[20px] font-[poppins] text-black self-start">Password</p>
                         <input onChange={handlePassword} autoComplete="current-password" type="password" className="bg-[#DDE2E7] rounded-2xl lg:w-[600px] h-[50px] pl-10 mb-10" placeholder="Enter Your Password here"></input>
 
-                        <p className="text-[20px] font-[poppins] text-[#B0BAC3] self-start">Confirm Password</p>
+                        <p className="text-[20px] font-[poppins] text-black self-start">Confirm Password</p>
                         <input onChange={handleConfirmPassword} autoComplete="current-password" type="password" className="bg-[#DDE2E7] rounded-2xl lg:w-[600px] h-[50px] pl-10" placeholder="Enter Your Password here"></input>
 
-                        <div className="flex gap-20 lg:gap-80 text-[13px] mt-3">
-                            <div>
-                                <input type="checkbox"/>
-                                <span className="ml-1">Remember me</span>
-                            </div>
-                        
-                            <Link to='/register'>
-                            <span>Forgot Password ?</span>
-                            </Link>
-                        </div>
 
                         <button disabled={showToast} type="submit" className="bg-[#F9ED32] w-[300px] h-[50px] rounded-xl mt-10 ">Register</button>
 
                         </form>
 
 
-                        <h1 className="mt-5 mb-5 text-[26px] font-[poppins] text-[#B0BAC3]">- Or -</h1>
+                        <h1 className="mt-5 mb-5 text-[26px] font-[poppins] text-black">- Or -</h1>
 
                         <div className="border-1 rounded-xl border-[#7C838A] flex items-center px-2">
-                        <img src="/img/Google.png"/>
+                        <img src="/img/Google.png" alt="google"/>
                         <p>Sign up with google</p>
                         </div>
                     </div>

@@ -9,8 +9,7 @@ import HotDining from "../components/container/HotDining"
 import NewOn from "../components/container/NewOn"
 import OurPatners from "../components/container/OurPatners"
 import HighlyRec from "../components/container/HighlyRec"
-import UserDetailPage from "../components/container/UserDetailPage"
-
+import UserTestimonialsPage from "../components/container/UserTestimonialsPage"
 
 const HomePage = () => {
 
@@ -23,7 +22,7 @@ const HomePage = () => {
             <HotDining/>
             <NewOn/>
             <DineSave/>
-            <UserDetailPage/>
+            <UserTestimonialsPage/>
             <AdsPic/>
             <OurPatners/>
             <About/>
