@@ -12,6 +12,7 @@ const LoginPage = () => {
     const [toastMessage,setToastMessage] = useState('')
     const [toastType,setToastType] = useState('success')
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const [showidpass,setShowidpass] = useState(false)
 
     const navigate = useNavigate()
 
@@ -147,7 +148,10 @@ const LoginPage = () => {
     <span>{toastMessage}</span>
   </div>
 )}
+  
             
+            <div className={showidpass?"fixed bottom-10 right-5 rounded-4xl p-4 bg-emerald-300 font-bold text-normal z-40":"hidden"}>email: eve.holt@reqres.in <br/> pass: cityslicka </div>
+            <button onClick={() => setShowidpass(!showidpass)} className={showidpass?"bg-amber-300 rounded-2xl w-10 fixed bottom-3 right-3 z-40":"fixed bottom-3 bg-amber-300 right-3 rounded-2xl font-bold text-xl z-40 p-2"}>{showidpass?"x":"Akun Login"}</button>
         </div>
             
     )

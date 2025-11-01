@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom"
 import React from "react";
 
 
-const Navbar = ({login}) =>{
+const Navbar = () =>{
     const navigate = useNavigate()
 
     const token = localStorage.getItem("token")
