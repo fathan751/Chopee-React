@@ -42,7 +42,7 @@ const Navbar = () =>{
                     <p className={token?"hidden":"flex bg-[#F8D047] justify-center rounded-md text-[12px] font-bold h-[48px] items-center"}><img src="https://static.chope.co/static/mainwebsite5.0/img/login-pax.png?date=20250617" alt="" className="w-[18px] h-[18px]"/>Sign Up or Login</p>
                 </Link>
 
-                <button onClick={handleLogout} className={token?"w-[200px] mt-5 bg-[#F8D047] justify-center rounded-md text-[12px] font-bold h-[48px] items-center hover:cursor-pointer":"hidden"}>Logout</button>
+                <button onClick={handleLogout} className={token?"w-[200px] mt-5 bg-[#F8D047] justify-center rounded-md text-[12px] font-bold h-[48px] items-center hover:cursor-pointer hidden lg:block":"hidden"}>Logout</button>
            
             
            
