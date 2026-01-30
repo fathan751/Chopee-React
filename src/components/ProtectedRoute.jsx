@@ -1,14 +1,16 @@
 import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
 
-const ProtectedRoute = ({ children }) => {
-  const token = localStorage.getItem("token");
+const ProtectedRoute = ({children}) => {
+  
 
-  if (!token) {
-    return <Navigate to="/login" />;
+  const token = localStorage.getItem("token")
+
+  if(token){
+    return (children || <Outlet/>)
+  }else{
+    return <Navigate to={'/login'}/>
   }
+}
 
-  return <>{children || <Outlet />}</>;
-};
-
-export default ProtectedRoute;
+export default ProtectedRoute

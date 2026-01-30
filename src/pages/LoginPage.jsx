@@ -38,15 +38,14 @@ const LoginPage = () => {
         setIsSubmitting(true)
         e.preventDefault()
         const payload ={
-            email:username,
+            username:username,
             password:password
         }
 
         try {
-            const res = await axios.post("https://reqres.in/api/login",payload,{
+            const res = await axios.post("https://dummyjson.com/auth/login",payload,{
             headers: {
-                "Content-Type": "application/json",
-                "x-api-key" : "reqres-free-v1"
+                "Content-Type": "application/json"
                 }
             })
             console.log(res);
@@ -56,7 +55,7 @@ const LoginPage = () => {
             showToastMessage("Login Berhasil","success")
             setTimeout(() => {
                 navigate('/')
-            },5000)
+            },2000)
 
         } catch (err) {
             console.log(err);
@@ -66,7 +65,9 @@ const LoginPage = () => {
             setShowToast(true)
             setTimeout(() => {
                 setShowToast(false)
-            },3000)
+            },2000)
+        } finally{
+            setIsSubmitting(false)
         }
 
     }
@@ -97,7 +98,7 @@ const LoginPage = () => {
 
                         <form onSubmit={handleSubmit} className="flex flex-col lg:items-center">
                             <p className=" text-[20px] font-[poppins] text-black self-start">Email</p>
-                            <input onChange={changeUsername} autoComplete="email" type="email" className="bg-[#DDE2E7] rounded-2xl lg:w-[600px] h-[50px] pl-10 mb-10" placeholder="Enter Your Full Name here"></input>
+                            <input onChange={changeUsername} autoComplete="text" type="text" className="bg-[#DDE2E7] rounded-2xl lg:w-[600px] h-[50px] pl-10 mb-10" placeholder="Enter Your Full Name here"></input>
 
                             <p className="  text-[20px] font-[poppins] text-black self-start">Password</p>
                             <input onChange={changePassword} autoComplete="current-password" type="password" className="bg-[#DDE2E7] rounded-2xl lg:w-[600px] h-[50px] pl-10" placeholder="Enter Your Password here"></input>
@@ -150,7 +151,7 @@ const LoginPage = () => {
 )}
   
             
-            <div className={showidpass?"fixed bottom-10 right-5 rounded-4xl p-4 bg-emerald-300 font-bold text-normal z-40":"hidden"}>email: eve.holt@reqres.in <br/> pass: cityslicka </div>
+            <div className={showidpass?"fixed bottom-10 right-5 rounded-4xl p-4 bg-emerald-300 font-bold text-normal z-40":"hidden"}>username: emilys <br/> pass: emilyspass </div>
             <button onClick={() => setShowidpass(!showidpass)} className={showidpass?"bg-amber-300 rounded-2xl w-10 fixed bottom-3 right-3 z-40":"fixed bottom-3 bg-amber-300 right-3 rounded-2xl font-bold text-xl z-40 p-2"}>{showidpass?"x":"Akun Login"}</button>
         </div>
             
